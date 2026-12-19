@@ -1,0 +1,16 @@
+{
+  "name": "checkmate-platform",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "server": "npm --prefix server run dev"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "chess.js": "^1.4.0",
+    "three": "^0.187.0"
+  }
+}
