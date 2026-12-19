@@ -8,6 +8,8 @@
     background-color: #0b0f14;
     color: #f9fafb;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 }
 

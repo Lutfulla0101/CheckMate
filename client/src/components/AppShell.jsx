@@ -128,20 +128,20 @@ export default function AppShell({ children, collapsedSidebar = false, hideTopBa
         }`}
       >
         {!hideTopBar && (
-          <header className="sticky top-0 z-20 h-16 bg-[#0B0F14]/85 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 h-14 sm:h-16 bg-[#0B0F14]/85 backdrop-blur-md border-b border-white/[0.08] px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
             {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 min-w-0 max-w-md">
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9CA3AF] absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.topbar.searchPlaceholder}
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#111822] border border-white/[0.08] text-xs sm:text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#10B981]"
+                className="w-full pl-8 sm:pl-9 pr-2 sm:pr-3 py-1.5 sm:py-2 rounded-xl bg-[#111822] border border-white/[0.08] text-xs sm:text-sm text-white placeholder-[#6B7280] focus:outline-none focus:border-[#10B981]"
               />
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <div className="hidden sm:block">
                 <LanguageSwitcher />
               </div>
@@ -220,28 +220,29 @@ export default function AppShell({ children, collapsedSidebar = false, hideTopBa
       </div>
 
       {/* Mobile Fixed Bottom Navigation (< 768px) */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#0E131B]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-4 px-2">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#0E131B]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-5 px-1">
         {[
           { to: '/dashboard', label: t.mobileNav.home, icon: Home },
-          { to: '/play', label: t.mobileNav.play, icon: Swords },
+          { to: '/arcade', label: t.mobileNav.play, icon: Gamepad2 },
+          { to: '/puzzles', label: t.nav.puzzles, icon: Puzzle },
           { to: '/leaderboard', label: t.mobileNav.rating, icon: Trophy },
           { to: '/settings', label: t.mobileNav.profile, icon: User },
         ].map((item) => {
           const Icon = item.icon;
           const active =
-            item.to === '/play'
-              ? location.pathname.startsWith('/play')
+            item.to === '/arcade'
+              ? location.pathname.startsWith('/arcade') || location.pathname.startsWith('/play')
               : location.pathname === item.to;
           return (
             <NavLink
               key={item.to}
               to={item.to}
-              className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors px-1 ${
                 active ? 'text-[#10B981]' : 'text-[#9CA3AF]'
               }`}
             >
-              <Icon className="w-5 h-5" />
-              <span>{item.label}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate max-w-full">{item.label}</span>
             </NavLink>
           );
         })}

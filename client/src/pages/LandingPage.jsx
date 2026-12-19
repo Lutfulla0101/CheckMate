@@ -65,23 +65,23 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#0B0F14] text-[#F9FAFB] flex flex-col overflow-x-hidden">
       {/* Sticky Top Navbar — Logo, 3-Language Switcher, and Kirish only */}
       <header className="sticky top-0 z-40 bg-[#0B0F14]/85 backdrop-blur-md border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <CheckMateLogo to="/" size="lg" />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+          <CheckMateLogo to="/" size="md" />
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
 
             {isAuthenticated ? (
               <button
                 onClick={() => navigate('/dashboard')}
-                className="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#0ea572] text-[#0B0F14] font-bold text-xs sm:text-sm transition-all shadow-emeraldGlow"
+                className="px-3 sm:px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#0ea572] text-[#0B0F14] font-bold text-xs sm:text-sm transition-all shadow-emeraldGlow truncate max-w-[130px] sm:max-w-none"
               >
                 {user.username} ({user.elo.rapid})
               </button>
             ) : (
               <button
                 onClick={() => setAuthModalOpen(true)}
-                className="px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#0ea572] text-[#0B0F14] font-bold text-xs sm:text-sm transition-all shadow-emeraldGlow"
+                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#10B981] hover:bg-[#0ea572] text-[#0B0F14] font-bold text-xs sm:text-sm transition-all shadow-emeraldGlow shrink-0"
               >
                 {t.login}
               </button>
@@ -139,12 +139,12 @@ export default function LandingPage() {
             </div>
 
             {/* Board + Eval Bar + Live Moves */}
-            <div className="flex gap-3 items-stretch">
-              <div className="h-[280px] sm:h-[330px]">
+            <div className="flex gap-2 sm:gap-3 items-stretch justify-center">
+              <div className="h-[calc(100vw-88px)] max-h-[330px] sm:h-[330px]">
                 <EvalBar evalScore={evalScore} />
               </div>
 
-              <div className="flex-1 max-w-[330px] aspect-square rounded-xl overflow-hidden border border-white/10 shadow-emeraldGlow">
+              <div className="w-[calc(100vw-88px)] max-w-[330px] aspect-square rounded-xl overflow-hidden border border-white/10 shadow-emeraldGlow">
                 <Chessboard
                   id="landing-preview-board"
                   position={fen}

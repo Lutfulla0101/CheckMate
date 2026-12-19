@@ -523,11 +523,11 @@ export default function PlayPage() {
     <AppShell collapsedSidebar hideTopBar>
       <div className="min-h-screen flex flex-col bg-[#0B0F14]">
         {/* Top Live Status Bar */}
-        <header className="h-14 px-4 sm:px-6 border-b border-white/[0.08] bg-[#0E131B] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[11px] font-bold text-[#10B981]">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-              {t.play.liveMatch} • {modeCfg.label} • {t.play.rated}
+        <header className="min-h-14 py-2 px-3 sm:px-6 border-b border-white/[0.08] bg-[#0E131B] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[10px] sm:text-[11px] font-bold text-[#10B981] truncate">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0" />
+              <span className="truncate">{t.play.liveMatch} • {modeCfg.label}</span>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#9CA3AF]">
               <Eye className="w-3.5 h-3.5" />
@@ -591,12 +591,12 @@ export default function PlayPage() {
           <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-2.5">
             {renderPlayerBar(topIsOpponent)}
 
-            <div className="flex gap-2.5 items-stretch justify-center">
-              <div className="h-[340px] sm:h-[460px] lg:h-[520px]">
+            <div className="flex gap-2 sm:gap-2.5 items-stretch justify-center">
+              <div className="h-[calc(100vw-60px)] max-h-[520px] sm:h-[460px] lg:h-[520px]">
                 <EvalBar evalScore={evalScore} flipped={orientation === 'black'} />
               </div>
 
-              <div className="w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[520px] aspect-square rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+              <div className="w-[calc(100vw-60px)] max-w-[520px] sm:w-[460px] lg:w-[520px] aspect-square rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                 <Chessboard
                   id="live-play-board"
                   position={fen}
@@ -615,7 +615,7 @@ export default function PlayPage() {
           </div>
 
           {/* Right Panel: Tabs + Controls */}
-          <div className="lg:col-span-5 xl:col-span-4 cm-card rounded-2xl flex flex-col h-[520px] lg:h-[600px] overflow-hidden">
+          <div className="lg:col-span-5 xl:col-span-4 cm-card rounded-2xl flex flex-col h-[380px] sm:h-[480px] lg:h-[600px] overflow-hidden">
             {/* Tabs */}
             <div className="grid grid-cols-4 border-b border-white/[0.08] bg-[#0E131B]">
               {['MOVES', 'CHAT', 'ANALYSIS', 'NOTES'].map((tab) => (

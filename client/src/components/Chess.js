@@ -439,10 +439,12 @@ export default function Chess3D({ mode = "local" }) {
         game.inCheck() ? t.chess3d.check : ""
       }`;
 
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+
   return (
-    <div className="relative w-full h-[650px] bg-black rounded-2xl overflow-hidden border border-white/10">
+    <div className="relative w-full h-[430px] sm:h-[650px] bg-black rounded-2xl overflow-hidden border border-white/10">
       {/* Yuqori holat paneli */}
-      <div className="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-3 bg-[#111822]/90 px-4 py-2 rounded-xl border border-white/10 text-white text-sm">
+      <div className="absolute top-2.5 left-2.5 right-2.5 sm:right-auto sm:top-4 sm:left-4 z-10 flex flex-wrap items-center gap-2 sm:gap-3 bg-[#111822]/90 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-white/10 text-white text-xs sm:text-sm">
         <span className="font-semibold text-emerald-400">{statusText}</span>
         {mode === "online" && onlineStatus === "matched" && (
           <span className="text-xs text-[#10B981] font-semibold">
@@ -468,7 +470,7 @@ export default function Chess3D({ mode = "local" }) {
       </div>
 
       {/* 3D Sahna — Tepadagi chiroq o'chirilgan va doska qimirlamaydigan qilingan */}
-      <Canvas shadows camera={{ position: [0, 7.8, 8.2], fov: 40 }}>
+      <Canvas shadows camera={{ position: isMobile ? [0, 10.5, 13.5] : [0, 7.8, 8.2], fov: isMobile ? 45 : 40 }}>
         <color attach="background" args={["#05070a"]} />
         <ambientLight intensity={1.35} />
         <directionalLight

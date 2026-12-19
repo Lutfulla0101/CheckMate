@@ -313,11 +313,11 @@ export default function AnalysisPage() {
         <div className="grid lg:grid-cols-12 gap-5 items-start">
           {/* Board + EvalBar + Playback */}
           <div className="lg:col-span-7 cm-card rounded-2xl p-4 space-y-4">
-            <div className="flex gap-3 items-stretch justify-center">
-              <div className="h-[320px] sm:h-[440px]">
+            <div className="flex gap-2 sm:gap-3 items-stretch justify-center">
+              <div className="h-[calc(100vw-74px)] max-h-[440px] sm:h-[440px]">
                 <EvalBar evalScore={currentFrame.evalScore} flipped={orientation === 'black'} />
               </div>
-              <div className="w-full max-w-[320px] sm:max-w-[440px] aspect-square rounded-xl overflow-hidden border border-white/10">
+              <div className="w-[calc(100vw-74px)] max-w-[440px] sm:w-[440px] aspect-square rounded-xl overflow-hidden border border-white/10">
                 <Chessboard
                   id="analysis-board"
                   position={currentFrame.fen}
